@@ -136,7 +136,7 @@
 	</section>
 
 	<!-- Library groups (namespaces): rarely needed, since each person deduplicates
-	     across every library they can access (../docs/docs/dedup.md, ADR 0002). -->
+	     across every library they can access (wiki: Chunks and dedup, Why dedup follows access; ADR 0002). -->
 	<details>
 		<summary class="cursor-pointer font-medium">{m.advanced()}</summary>
 		<section class="mt-4 grid gap-2">

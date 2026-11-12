@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Every setting through the matcher (decisions.md): a hand-made control
+	// Every setting through the matcher (wiki: Web app, Pages and
+	// behaviour): a hand-made control
 	// for known keys and shapes, the raw value for an unknown one. A card per
 	// group, saying what differs from the defaults; its dialog edits that
 	// group, one Save for the group's changes, all or none.

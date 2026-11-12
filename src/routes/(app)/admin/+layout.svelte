@@ -1,5 +1,6 @@
 <script lang="ts">
-	// The admin's sub-pages (decisions.md: lists run to hundreds of rows), a
+	// The admin's sub-pages (wiki: Web app, Pages and behaviour:
+	// lists run to hundreds of rows), a
 	// row of links under the title.
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';

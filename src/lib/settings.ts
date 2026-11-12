@@ -1,5 +1,5 @@
-// The admin's settings page: which control shows each setting (decisions.md:
-// a hand-made one for known keys and shapes, the raw value for an unknown
+// The admin's settings page: which control shows each setting (wiki:
+// Web app, Pages and behaviour: a hand-made one for known keys and shapes, the raw value for an unknown
 // key), its group, and the conversions between a control and the stored text.
 
 export type Control =

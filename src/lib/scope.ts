@@ -1,5 +1,5 @@
-// Where search and trash look (decisions.md, search and trash follow the
-// context): a folder and below, a library, an organization, or everywhere.
+// Where search and trash look (wiki: Web app, Pages and behaviour: search and
+// trash follow the context): a folder and below, a library, an organization, or everywhere.
 // In URLs as the API's parameters: `?folder=`, `?library=`, `?organization=`.
 import { api, call } from './api';
 import type { components } from './openapi.js';

@@ -6,7 +6,7 @@ import { err, ok, type Result } from './result';
 /**
  * Same origin: the session cookie goes with every request. `X-Theca-CSRF`:
  * a cookie-authenticated `POST` without a JSON body (logout) needs it, and
- * a cross-site form can't send it (decisions.md, Authentication).
+ * a cross-site form can't send it (wiki: Accounts and access, Tokens and sessions).
  */
 export const api = createClient<paths>({
 	baseUrl: globalThis.location?.origin,

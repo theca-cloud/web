@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Where search or trash looks, widening from the context (decisions.md):
+	// Where search or trash looks, widening from the context (wiki: Web app, Pages and
+	// behaviour):
 	// folder → library → organization → everywhere.
 	import { NativeSelect } from '#lib/components/ui/native-select/index.js';
 	import { m } from '#lib/paraglide/messages.js';

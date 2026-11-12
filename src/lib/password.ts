@@ -1,6 +1,6 @@
 // The server's password scorer (zxcvbn, `common`'s code and dictionaries), its
 // own WASM beside the engine's in `@theca/client`: loaded on the first page
-// choosing a password, never by the Workers (decisions.md, Password strength).
+// choosing a password, never by the Workers (wiki: Accounts and access, Accounts).
 
 /** A password's strength: zxcvbn's score (0 to 4) and its feedback, as codes. */
 export type Strength = { score: number; warning: string | null; suggestions: string[] };

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The app's sidebar (decisions.md, Look): the organizations and their
+	// The app's sidebar (wiki: Web app, Look): the organizations and their
 	// libraries, the account at its foot. Entries to come ("Shared with me",
 	// recent files, the trash, search) go in a group above the organizations.
 	import { goto, invalidate } from '$app/navigation';
@@ -46,7 +46,7 @@
 	let renamed = $state<Library>();
 	let confirm: ConfirmDialog;
 
-	// Search and trash follow where the user is (decisions.md).
+	// Search and trash follow where the user is (wiki: Web app, Pages and behaviour).
 	const here = $derived(new URLSearchParams(scopeQuery(scopeHere(page.data))));
 	let query = $state('');
 

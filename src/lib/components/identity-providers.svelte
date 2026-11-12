@@ -4,7 +4,7 @@
 	// instance's) or the instance's (full sessions). Each shows the callback
 	// URL to register at the provider and its login link. The secret is
 	// written, never shown; the instance's may be a file path instead (the
-	// admin owns the server), an organization's never (decisions.md).
+	// admin owns the server), an organization's never (wiki: Accounts and access, OIDC).
 	import { invalidate } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
 	import ConfirmDialog from '#lib/components/confirm-dialog.svelte';

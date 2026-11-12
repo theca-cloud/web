@@ -20,7 +20,7 @@ const named: Partial<Record<RouteId, (page: Page) => string>> = {
 };
 
 /**
- * The tab's title, `<page> · <instance>` (decisions.md, Look): the page's
+ * The tab's title, `<page> · <instance>` (wiki: Web app, Look): the page's
  * name, else its last crumb (a library's current folder, an admin page); the
  * status on the error page; the instance name alone when there is no name.
  */
