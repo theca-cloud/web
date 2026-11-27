@@ -16,7 +16,8 @@
 		fallback,
 		control,
 		value = $bindable(''),
-		error
+		error,
+		locked
 	}: {
 		key: string;
 		/** Its human name (the key for a setting this app doesn't know). */
@@ -27,6 +28,8 @@
 		control: Control;
 		value?: string;
 		error?: string;
+		/** Why the server's operator fixed it: shown disabled, with this reason. */
+		locked?: string;
 	} = $props();
 
 	const id = $derived(`setting-${key}`);
@@ -87,7 +90,7 @@
 	</p>
 	<div class="mt-1.5 flex flex-wrap items-center gap-2">
 		{#if control.kind === 'choice'}
-			<NativeSelect {id} bind:value>
+			<NativeSelect {id} bind:value disabled={locked !== undefined}>
 				<option value="">{m.setting_default({ value: shownDefault })}</option>
 				{#each control.options as [v, label] (v)}
 					<option value={v}>{label}</option>
@@ -131,10 +134,13 @@
 				bind:value
 			/>
 		{/if}
-		{#if value !== ''}
+		{#if value !== '' && locked === undefined}
 			<Button size="sm" variant="ghost" onclick={() => (value = '')}>{m.setting_reset()}</Button>
 		{/if}
 	</div>
+	{#if locked !== undefined}
+		<p class="text-sm text-muted-foreground">{locked}</p>
+	{/if}
 	{#if error}
 		<p role="alert" class="text-sm text-destructive">{error}</p>
 	{/if}

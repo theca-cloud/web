@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
 # Sets a fresh instance up with the dev admin (the tests log in as it), raises
 # the login rate limits (the tests log in more often than people do), and
-# sends emails to Mailpit (`mailpit:1025`, in the compose and in CI) at once.
+# sends emails to Mailpit (`mailpit:1025`, in the compose and in CI) at once, and
+# marks the statistics notice seen (the tests that don't care never meet it).
 # Idempotent. Used by scripts/dev.sh and the CI.
 #   scripts/setup.sh <server url> <storage path, as the server sees it>
 set -eu
@@ -28,5 +29,5 @@ curl -fsS -o /dev/null -X PATCH -H "Authorization: Bearer $session" -H 'Content-
     "$url/api/v1/admin/settings" -d '{"rate_limit_login_ip": "10000/60", "rate_limit_login_account": "10000/60",
         "rate_limit_email_address": "10000/60", "rate_limit_email_ip": "10000/60",
         "smtp_host": "mailpit", "smtp_port": "1025", "smtp_tls": "none", "smtp_from": "Theca <theca@dev.theca.test>",
-        "job_email_send_interval_secs": "1"}'
+        "job_email_send_interval_secs": "1", "statistics_notice_seen": "true"}'
 curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $session" "$url/api/v1/auth/logout"

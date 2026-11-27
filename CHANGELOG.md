@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.0] - 2026-11-27
+
+### Features
+
+- **admin**: The setup's statistics switches, the admin's notice of what the instance sends, and the new CE
+
+### Documentation
+
+- Cite the wiki instead of the docs repo's files
+
 ## [1.5.0] - 2026-11-10
 
 ### Features

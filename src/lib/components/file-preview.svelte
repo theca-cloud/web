@@ -1,6 +1,6 @@
 <script lang="ts">
-	// A file's preview (decisions.md, previews: nothing runs script, nothing big
-	// loads unasked). Video and audio stream; text shows its first MiB; images,
+	// A file's preview (wiki: Web app, Pages and behaviour: nothing runs
+	// script, nothing big loads unasked). Video and audio stream; text shows its first MiB; images,
 	// SVG, HTML and PDF show at once below 5 MiB, behind a button above. Keyed by
 	// the parent on the file and version, so its state starts over with them.
 	import { Button } from '#lib/components/ui/button/index.js';

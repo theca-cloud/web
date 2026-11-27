@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The uploads, in a corner while they run and until closed: the total
-	// progress, each file's state (per-file byte progress: later,
-	// features.md), a cancel per file and for everything. Leaving the tab
+	// progress, each file's state (per-file byte progress: a later
+	// feature: roadmap, Per file byte progress in the web app), a cancel per file and for everything. Leaving the tab
 	// during a run asks first.
 	import XIcon from '@lucide/svelte/icons/x';
 	import { Button } from '#lib/components/ui/button/index.js';

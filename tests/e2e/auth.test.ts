@@ -126,7 +126,24 @@ test('setting up a fresh instance', async ({ page }) => {
 	await expect(
 		page.getByRole('status').filter({ hasText: new RegExp(`^${en.connection_ok.split('{')[0]}`) })
 	).toBeVisible();
+	// Both statistics switches are on until the admin says otherwise, with what they send
+	// said and a link to it; this admin turns the usage statistics off.
+	await expect(page.getByLabel(en.setup_usage_statistics)).toBeChecked();
+	await expect(page.getByLabel(en.setup_update_check)).toBeChecked();
+	await expect(page.getByText(en.setup_usage_statistics_hint)).toBeVisible();
+	await expect(page.getByRole('link', { name: en.setup_statistics_privacy })).toHaveAttribute(
+		'href',
+		'https://theca.rs/privacy'
+	);
+	await page.getByLabel(en.setup_usage_statistics).uncheck();
 	await page.getByRole('button', { name: en.setup_submit }).click();
 	await expect(page).toHaveURL(new RegExp(`^${fresh}/[0-9a-f-]{36}$`));
 	await expect(page.getByRole('button', { name: en.account_menu })).toHaveText(email);
+
+	// What the admin chose is what the instance has, and a choice made is a notice seen.
+	await page.goto(`${fresh}/admin/settings`);
+	await expect(page.getByText(`${en.setting_name_usage_statistics}: ${en.off}`)).toBeVisible();
+	await expect(page.getByText(`${en.setting_name_update_check}: ${en.on}`)).toBeVisible();
+	// (This instance sends its update checks, so the notice would say so: it doesn't, seen.)
+	await expect(page.getByText(en.statistics_notice_updates.split('{')[0])).toHaveCount(0);
 });

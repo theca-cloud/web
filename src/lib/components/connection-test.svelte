@@ -1,6 +1,6 @@
 <script lang="ts">
-	// A connection test's button and its outcome (decisions.md, Connection
-	// tests): the server's answer in green, or what failed in red. A helper,
+	// A connection test's button and its outcome (wiki: Server,
+	// Connection tests): the server's answer in green, or what failed in red. A helper,
 	// never required to save. `run` tests the values as typed.
 	import { Button } from '#lib/components/ui/button/index.js';
 	import type { ApiError } from '#lib/api.js';

@@ -18,6 +18,9 @@
 	let password = $state('');
 	let organization = $state('');
 	let storage: StorageFields;
+	// Both on by default: an instance's admin runs a server, and is told what they send.
+	let usageStatistics = $state(true);
+	let updateCheck = $state(true);
 	let busy = $state(false);
 	let error = $state<string>();
 
@@ -29,7 +32,9 @@
 			admin_email: email,
 			admin_password: password,
 			organization,
-			storages: [storage.value()]
+			storages: [storage.value()],
+			usage_statistics: usageStatistics,
+			update_check: updateCheck
 		};
 		// The token the server printed in its logs (none when its setup is open).
 		const headers = { 'X-Theca-Setup-Token': page.url.searchParams.get('token') ?? '' };
@@ -81,6 +86,31 @@
 						)}
 				/>
 				<p class="text-sm text-muted-foreground">{m.setup_storage_more()}</p>
+			</fieldset>
+			<fieldset class="grid gap-4">
+				<legend class="mb-2 font-medium">{m.setup_statistics()}</legend>
+				<div class="grid gap-1">
+					<label class="flex items-center gap-2 text-sm">
+						<input type="checkbox" bind:checked={usageStatistics} />
+						{m.setup_usage_statistics()}
+					</label>
+					<p class="text-sm text-muted-foreground">{m.setup_usage_statistics_hint()}</p>
+				</div>
+				<div class="grid gap-1">
+					<label class="flex items-center gap-2 text-sm">
+						<input type="checkbox" bind:checked={updateCheck} />
+						{m.setup_update_check()}
+					</label>
+					<p class="text-sm text-muted-foreground">{m.setup_update_check_hint()}</p>
+				</div>
+				<a
+					href="https://theca.rs/privacy"
+					target="_blank"
+					rel="noopener"
+					class="text-sm underline underline-offset-4"
+				>
+					{m.setup_statistics_privacy()}
+				</a>
 			</fieldset>
 			{#if error}
 				<Alert.Root variant="destructive">

@@ -2,7 +2,7 @@
 # prod (`git push origin prod dev 1.2.3`).
 # Only once the checks (ci.yaml) passed on this very commit.
 # Nothing is built: ce builds web from source
-# (../docs/docs/adr/0001-ce-built-from-source.md).
+# (wiki: ADR 0001 CE is built from source).
 when:
   - event: tag
     ref: refs/tags/[0-9]*

@@ -15,23 +15,27 @@ const app = process.env.THECA_TEST_APP;
 // The second server, never set up, serving build/ (the setup wizard's tests).
 const fresh = process.env.THECA_TEST_FRESH ?? 'http://localhost:8094';
 
+const browser = {
+	...devices['Desktop Chrome'],
+	// Full Chromium: the headless shell ignores the flag below.
+	channel: 'chromium' as const,
+	// CI serves the app over plain HTTP on a host name (http://theca:8080):
+	// not a secure context, so no Service Worker without this flag.
+	launchOptions: app
+		? { args: [`--unsafely-treat-insecure-origin-as-secure=${app},${fresh}`] }
+		: undefined
+};
+
+// The tests that change what every admin page shows (the statistics notice, the new
+// CE's line) run alone, after the others: a page of another file would meet them.
+const sharedState = /statistics\.test\.ts$/;
+
 export default defineConfig({
 	testDir: 'tests/e2e',
 	use: { baseURL: app ?? local },
 	projects: [
-		{
-			name: 'chromium',
-			use: {
-				...devices['Desktop Chrome'],
-				// Full Chromium: the headless shell ignores the flag below.
-				channel: 'chromium',
-				// CI serves the app over plain HTTP on a host name (http://theca:8080):
-				// not a secure context, so no Service Worker without this flag.
-				launchOptions: app
-					? { args: [`--unsafely-treat-insecure-origin-as-secure=${app},${fresh}`] }
-					: undefined
-			}
-		}
+		{ name: 'chromium', use: browser, testIgnore: sharedState },
+		{ name: 'shared-state', use: browser, testMatch: sharedState, dependencies: ['chromium'] }
 	],
 	webServer: app ? undefined : { command: 'npm run dev', url: local, reuseExistingServer: true }
 });

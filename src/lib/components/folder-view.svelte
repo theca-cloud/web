@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A folder as a table (decisions.md, Look): folders first, sortable by
+	// A folder as a table (wiki: Web app, Look): folders first, sortable by
 	// column; actions on a row (its menu) or on the checked rows (the bar
 	// above). Every change is one request whatever the count, each item its
 	// own outcome: failures in one toast, the others done.

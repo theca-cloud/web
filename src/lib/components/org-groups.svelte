@@ -1,6 +1,6 @@
 <script lang="ts">
-	// Library groups: the API's dedup namespaces (decisions.md, Trust
-	// boundary), named for what they do. Libraries in a group store identical
+	// Library groups: the API's dedup namespaces (wiki: Chunks and
+	// dedup, Trust boundary), named for what they do. Libraries in a group store identical
 	// files once, and their members can then probe each other's files: adding
 	// a library is confirmed with that warning; removing one is at once.
 	import { invalidate } from '$app/navigation';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// What a heavy deletion asks to be typed (an organization's name, an
-	// account's email), shown to copy (decisions.md).
+	// account's email), shown to copy (wiki: Web app, Pages and behaviour).
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { m } from '#lib/paraglide/messages.js';
 

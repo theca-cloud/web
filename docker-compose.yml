@@ -19,6 +19,9 @@ services:
       POSTGRES_INITDB_ARGS: --locale-provider=builtin --builtin-locale=C.UTF-8
     volumes:
       - ./data/db:/var/lib/postgresql
+    # The tests seed what no API can (the update check's answer): THECA_TEST_DATABASE.
+    ports:
+      - 127.0.0.1:${POSTGRES_PORT:-5432}:5432
     healthcheck:
       test: pg_isready -U theca -d theca
       interval: 2s
@@ -39,6 +42,11 @@ services:
       # and presigned URLs lead to the app, same origin, no CORS.
       PUBLIC_URL: http://localhost:${APP_PORT:-5193}
       SETUP_OPEN: "true"
+      # No report ever leaves a dev or test server, and the settings page shows the
+      # switch locked (the tests read it). Its update check asks a port nothing
+      # listens on: never stats.theca.rs.
+      USAGE_STATISTICS: "off"
+      STATS_URL: http://127.0.0.1:9
     volumes:
       - ./data/secrets:/run/secrets
       - ./data/files:/files
@@ -81,6 +89,9 @@ services:
       DATA_KEY__FILE: /run/secrets/data.key
       PUBLIC_URL: http://localhost:${FRESH_PORT:-8094}
       SETUP_OPEN: "true"
+      # Its statistics are left on (the wizard's tests choose them): its checks go to a
+      # port nothing listens on, never to stats.theca.rs.
+      STATS_URL: http://127.0.0.1:9
       # The app's build (npm run build), as CI serves it: read per request.
       # The repository is mounted, not build/: a build replaces that folder,
       # which a mount of it would keep pointing to.

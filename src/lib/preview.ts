@@ -8,7 +8,7 @@ export type Kind = 'image' | 'svg' | 'video' | 'audio' | 'pdf' | 'html' | 'text'
 /** How much text is shown (the rest isn't loaded). */
 export const TEXT_LIMIT = 1024 * 1024;
 
-/** Shown at once below this; above, a button (decisions.md, previews). */
+/** Shown at once below this; above, a button (wiki: Web app, Pages and behaviour). */
 export const SMALL = 5 * 1024 * 1024;
 
 export function contentUrl(file: string, version?: string | null): string {

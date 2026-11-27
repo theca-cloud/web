@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Every account: made or unmade admin, suspended or lifted, deleted (its
-	// email typed: someone else's data, decisions.md).
+	// email typed: someone else's data; wiki: Web app,
+	// Pages and behaviour).
 	import { invalidate } from '$app/navigation';
 	import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
 	import { toast } from 'svelte-sonner';

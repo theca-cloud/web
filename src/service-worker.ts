@@ -6,7 +6,8 @@
 // is answered with @theca/client's stream of the file (its own engine: the
 // page never holds one, and the page's Web Worker is out of its reach), so
 // the browser saves it as any download, the memory bounded by the reader's
-// pace (decisions.md, Presigned URLs). Everything else goes through
+// pace (wiki: Upload flow, Presigned URLs and
+// downloads). Everything else goes through
 // untouched: no caching (the app isn't installable in V1).
 import init, { ThecaClient } from '@theca/client';
 

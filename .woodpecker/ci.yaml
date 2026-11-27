@@ -85,7 +85,7 @@ steps:
   # the background for the rest of the pipeline, serving the app's build as in
   # production (build/ is read per request: it can come after the start).
   - name: theca
-    image: git.pband.ch/theca/core:1.6.1
+    image: git.pband.ch/theca/core:1.7.0
     pull: true
     detach: true
     depends_on: [server-files]
@@ -96,6 +96,11 @@ steps:
       PUBLIC_URL: http://theca:8080
       WEB_DIR: /woodpecker/src/build
       SETUP_OPEN: "true"
+      # No report ever leaves a test server, and the settings page shows the switch
+      # locked (the tests read it); its update check asks a port nothing listens on,
+      # never stats.theca.rs.
+      USAGE_STATISTICS: "off"
+      STATS_URL: http://127.0.0.1:9
 
   # A second server, never set up, for the setup wizard's tests: its database,
   # then the server (open setup: the tests can't read its logs).
@@ -109,7 +114,7 @@ steps:
       - createdb -h postgres -U theca theca_fresh
 
   - name: theca-fresh
-    image: git.pband.ch/theca/core:1.6.1
+    image: git.pband.ch/theca/core:1.7.0
     pull: true
     detach: true
     depends_on: [server-files, fresh-db]
@@ -121,6 +126,9 @@ steps:
       PUBLIC_URL: http://theca-fresh:8080
       SETUP_OPEN: "true"
       WEB_DIR: /woodpecker/src/build
+      # Its statistics are left on (the wizard's tests choose them), its checks go to a
+      # port nothing listens on.
+      STATS_URL: http://127.0.0.1:9
 
   # Playwright's image, with its browsers: its tag is the @playwright/test
   # version in package.json.
@@ -134,5 +142,7 @@ steps:
       THECA_TEST_FRESH_STORAGE: /woodpecker/src/data/files-fresh
       THECA_TEST_MAILPIT: http://mailpit:8025
       THECA_TEST_STORAGE: /woodpecker/src/data/files
+      # The server's database: the tests seed the update check's answer in it.
+      THECA_TEST_DATABASE: postgres://theca:theca@postgres:5432/theca
     commands:
       - scripts/ci.sh test
