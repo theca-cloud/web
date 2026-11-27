@@ -1,6 +1,7 @@
 // What the end-to-end tests share: the server's API as the dev admin (to set
 // things up around a flow), its emails (Mailpit), fresh accounts.
 import { expect, type Page } from '@playwright/test';
+import pg from 'pg';
 import en from '../../messages/en.json' with { type: 'json' };
 
 export { en };
@@ -14,6 +15,20 @@ export const storageRoot = process.env.THECA_TEST_STORAGE ?? '/files';
 export const freshStorage = process.env.THECA_TEST_FRESH_STORAGE ?? '/files';
 
 export const admin = { email: 'dev@theca.test', password: 'theca-dev-password' };
+
+/** The dev server's database, to seed what no API can (the update check's answer). */
+const database = process.env.THECA_TEST_DATABASE ?? 'postgres://theca:theca@localhost:5432/theca';
+
+/** Runs SQL on the dev server's database. */
+export async function sql(text: string, values: unknown[] = []) {
+	const client = new pg.Client({ connectionString: database });
+	await client.connect();
+	try {
+		return await client.query(text, values);
+	} finally {
+		await client.end();
+	}
+}
 
 /** An address no test used yet. */
 export function freshEmail(label: string): string {

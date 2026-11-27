@@ -25,6 +25,7 @@ app_port=$(port APP_PORT 5193)
 server_port=$(port SERVER_PORT 8093)
 fresh_port=$(port FRESH_PORT 8094)
 mailpit_port=$(port MAILPIT_PORT 8095)
+postgres_port=$(port POSTGRES_PORT 5432)
 # Read by docker compose (the core image: the pin; the ports), Vite and the
 # tests (the URLs).
 cat >.env <<ENV
@@ -34,6 +35,8 @@ APP_PORT=$app_port
 SERVER_PORT=$server_port
 FRESH_PORT=$fresh_port
 MAILPIT_PORT=$mailpit_port
+POSTGRES_PORT=$postgres_port
+THECA_TEST_DATABASE=postgres://theca:theca@localhost:$postgres_port/theca
 THECA_TEST_SERVER=http://localhost:$server_port
 THECA_TEST_FRESH=http://localhost:$fresh_port
 THECA_TEST_MAILPIT=http://localhost:$mailpit_port

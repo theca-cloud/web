@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	controlOf,
 	groupOf,
+	managed,
 	parseRate,
 	refusedKey,
 	shown,
@@ -39,6 +40,20 @@ describe('controlOf', () => {
 		expect(controlOf('rate_limit_something_new', l).kind).toBe('rate');
 		expect(controlOf('smtp_port', l).kind).toBe('number');
 		expect(controlOf('some_future_key', l).kind).toBe('raw');
+	});
+
+	it('shows the statistics settings as switches, and keeps the notice flag off the page', () => {
+		for (const key of ['update_check', 'usage_statistics']) {
+			expect(controlOf(key, l)).toEqual({
+				kind: 'choice',
+				options: [
+					['true', 'On'],
+					['false', 'Off']
+				]
+			});
+			expect(groupOf(key, controlOf(key, l))).toBe('general');
+		}
+		expect(managed).toEqual(['statistics_notice_seen']);
 	});
 
 	it('groups them, unknown keys last', () => {

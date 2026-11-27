@@ -14,7 +14,7 @@
 	import { api, call } from '#lib/api.js';
 	import { explain } from '#lib/errors.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { controlOf, groupOf, refusedKey, shown, type Group } from '#lib/settings.js';
+	import { controlOf, groupOf, managed, refusedKey, shown, type Group } from '#lib/settings.js';
 
 	let { data } = $props();
 
@@ -53,10 +53,18 @@
 	const nameOf = (key: string) => messages[`setting_name_${key}`]?.() ?? key;
 
 	const fields = $derived(
-		data.settings.map((s) => {
-			const control = controlOf(s.key, labels);
-			return { ...s, control, name: nameOf(s.key), group: groupOf(s.key, control) };
-		})
+		data.settings
+			.filter((s) => !managed.includes(s.key))
+			.map((s) => {
+				const control = controlOf(s.key, labels);
+				return {
+					...s,
+					control,
+					name: nameOf(s.key),
+					group: groupOf(s.key, control),
+					locked: s.locked ?? undefined
+				};
+			})
 	);
 	const saved = $derived(Object.fromEntries(data.settings.map((s) => [s.key, s.value ?? ''])));
 
@@ -95,6 +103,8 @@
 		if (result.ok) {
 			toast(m.settings_saved());
 			await invalidate('app:admin');
+			// The admin layout's notice follows the statistics settings.
+			await invalidate('app:admin-notice');
 			return;
 		}
 		const key = refusedKey(result.error.message);
@@ -151,6 +161,7 @@
 				description={f.description}
 				fallback={f.default}
 				control={f.control}
+				locked={f.locked}
 				bind:value={() => current(f.key), (v) => (edits[f.key] = v)}
 				error={refused?.key === f.key ? refused.message : undefined}
 			/>

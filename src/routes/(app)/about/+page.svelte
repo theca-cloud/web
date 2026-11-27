@@ -9,6 +9,10 @@
 	<dd>{data.app}</dd>
 	<dt class="text-muted-foreground">{m.about_server()}</dt>
 	<dd>{data.server}</dd>
+	{#if data.isAdmin}
+		<dt class="text-muted-foreground">{m.about_latest()}</dt>
+		<dd>{data.latest ?? '?'}</dd>
+	{/if}
 	<dt class="text-muted-foreground">{m.about_engine()}</dt>
 	<dd>{data.engine}</dd>
 	<dt class="text-muted-foreground">{m.about_service_worker()}</dt>

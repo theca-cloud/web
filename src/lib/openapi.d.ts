@@ -311,6 +311,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the daily update check learned: the newest CE and when the collector said so
+         *     (none before its first answer), what this instance reports itself as, and the
+         *     collector when it isn't the project's own.
+         */
+        get: operations["admin_update"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/app-passwords": {
         parameters: {
             query?: never;
@@ -1287,7 +1308,7 @@ export interface paths {
          * Put one of the organization's libraries in the namespace (the owner):
          *     from now on, it dedups with the namespace's other libraries, both ways.
          *     Every member of each can then probe the others' content: a security
-         *     decision (decisions.md, Trust boundary).
+         *     decision (wiki: Chunks and dedup, Trust boundary).
          */
         put: operations["add_library"];
         post?: never;
@@ -3009,6 +3030,11 @@ export interface components {
             description: string;
             /** @description The key. */
             key: string;
+            /**
+             * @description Why it can't be changed here, when the server's operator fixed it (an
+             *     environment variable): a change is refused.
+             */
+            locked?: string | null;
             /** @description Its stored value (none: the default applies). */
             value?: string | null;
         };
@@ -3025,6 +3051,13 @@ export interface components {
              *     default (new libraries go there).
              */
             storages: components["schemas"]["NewStorage"][];
+            /** @description Ask the project once a day whether a newer CE is out (`update_check`). Missing: on. */
+            update_check?: boolean | null;
+            /**
+             * @description Send the project the daily usage report (`usage_statistics`). Missing (an older
+             *     web app): on, and the admins are told about it.
+             */
+            usage_statistics?: boolean | null;
         };
         /** @description Whether the instance still has to be set up. */
         SetupStatus: {
@@ -3033,7 +3066,7 @@ export interface components {
             /** @description The setup needs the token printed in the server's logs. */
             token_required: boolean;
         };
-        /** @description Start a device's login through the browser (docs/decisions.md, Authentication). */
+        /** @description Start a device's login through the browser (wiki: Accounts and access, App passwords and devices). */
         StartLoginFlow: {
             /** @description The device's name, given to its app password (1 to 200 characters). */
             name: string;
@@ -3214,6 +3247,22 @@ export interface components {
             instance_admin?: boolean | null;
             /** @description Suspend or lift the suspension. */
             suspended?: boolean | null;
+        };
+        /** @description What the instance's daily update check learned (admin). */
+        UpdateInfo: {
+            /**
+             * Format: date-time
+             * @description When the collector last answered.
+             */
+            checked_at?: string | null;
+            /** @description The version this instance reports: the CE's when it is one, else the server's own. */
+            current: string;
+            /** @description The newest CE the collector knows (none before its first answer). */
+            latest?: string | null;
+            /** @description The collector the check goes to, when it is not the project's own (`STATS_URL`). */
+            target?: string | null;
+            /** @description Where to read about it. */
+            url?: string | null;
         };
         /** @description `PATCH /libraries/{id}`: rename. */
         UpdateLibrary: {
@@ -3814,7 +3863,7 @@ export interface operations {
                     "application/json": components["schemas"]["SettingInfo"][];
                 };
             };
-            /** @description `unknown_setting`, `invalid_setting` */
+            /** @description `unknown_setting`, `invalid_setting`, `setting_locked` */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3999,6 +4048,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    admin_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpdateInfo"];
                 };
             };
         };
