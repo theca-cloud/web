@@ -44,7 +44,12 @@ export default defineConfig({
 	// The engine's worker imports @theca/client as an ES module.
 	worker: { format: 'es' },
 	// @theca/client's .wasm is loaded from its own URL (import.meta.url), which pre-bundling breaks.
-	optimizeDeps: { exclude: ['@theca/client'] },
+	optimizeDeps: {
+		exclude: ['@theca/client'],
+		// Loaded on demand (src/lib/reporting.ts): found by the first page that asks for it, the dev
+		// server would optimize it then and reload that page, under a test that runs.
+		include: ['@sentry/browser']
+	},
 	test: {
 		expect: { requireAssertions: true },
 		include: ['src/**/*.test.ts']

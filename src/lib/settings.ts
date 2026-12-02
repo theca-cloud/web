@@ -29,11 +29,12 @@ const switches = [
 	'oidc_link_by_email',
 	'oidc_allow_internal_issuers',
 	'update_check',
-	'usage_statistics'
+	'usage_statistics',
+	'error_reports'
 ];
 
-/** Settings the app manages itself (the admin notice's "seen" flag): not on the settings page. */
-export const managed = ['statistics_notice_seen'];
+/** Settings the app manages itself (the admin notice's "seen" flags): not on the settings page. */
+export const managed = ['statistics_notice_seen', 'error_reports_notice_seen'];
 const numbers = ['max_pending_uploads', 'smtp_port'];
 const texts = ['instance_name', 'smtp_host', 'smtp_username', 'smtp_from', 'smtp_password_file'];
 

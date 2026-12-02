@@ -18,9 +18,10 @@
 	let password = $state('');
 	let organization = $state('');
 	let storage: StorageFields;
-	// Both on by default: an instance's admin runs a server, and is told what they send.
+	// All on by default: an instance's admin runs a server, and is told what they send.
 	let usageStatistics = $state(true);
 	let updateCheck = $state(true);
+	let errorReports = $state(true);
 	let busy = $state(false);
 	let error = $state<string>();
 
@@ -34,7 +35,8 @@
 			organization,
 			storages: [storage.value()],
 			usage_statistics: usageStatistics,
-			update_check: updateCheck
+			update_check: updateCheck,
+			error_reports: errorReports
 		};
 		// The token the server printed in its logs (none when its setup is open).
 		const headers = { 'X-Theca-Setup-Token': page.url.searchParams.get('token') ?? '' };
@@ -102,6 +104,13 @@
 						{m.setup_update_check()}
 					</label>
 					<p class="text-sm text-muted-foreground">{m.setup_update_check_hint()}</p>
+				</div>
+				<div class="grid gap-1">
+					<label class="flex items-center gap-2 text-sm">
+						<input type="checkbox" bind:checked={errorReports} />
+						{m.setup_error_reports()}
+					</label>
+					<p class="text-sm text-muted-foreground">{m.setup_error_reports_hint()}</p>
 				</div>
 				<a
 					href="https://theca.rs/privacy"

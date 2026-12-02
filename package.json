@@ -57,7 +57,8 @@
 	},
 	"license": "AGPL-3.0-only",
 	"dependencies": {
-		"@theca/client": "1.7.0",
+		"@sentry/browser": "11.21.0",
+		"@theca/client": "1.8.0",
 		"openapi-fetch": "^0.17.0",
 		"uqr": "^0.1.3"
 	},

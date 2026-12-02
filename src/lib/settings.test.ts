@@ -42,8 +42,8 @@ describe('controlOf', () => {
 		expect(controlOf('some_future_key', l).kind).toBe('raw');
 	});
 
-	it('shows the statistics settings as switches, and keeps the notice flag off the page', () => {
-		for (const key of ['update_check', 'usage_statistics']) {
+	it('shows the statistics and error report settings as switches, and keeps the notice flags off the page', () => {
+		for (const key of ['update_check', 'usage_statistics', 'error_reports']) {
 			expect(controlOf(key, l)).toEqual({
 				kind: 'choice',
 				options: [
@@ -53,7 +53,7 @@ describe('controlOf', () => {
 			});
 			expect(groupOf(key, controlOf(key, l))).toBe('general');
 		}
-		expect(managed).toEqual(['statistics_notice_seen']);
+		expect(managed).toEqual(['statistics_notice_seen', 'error_reports_notice_seen']);
 	});
 
 	it('groups them, unknown keys last', () => {

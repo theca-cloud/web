@@ -32,8 +32,18 @@ export async function load({ parent, fetch, depends }) {
 		/** What the daily update check learned, with the collector's address if it isn't ours. */
 		update: update.ok ? update.data : undefined,
 		/** What the instance sends. */
-		sends: { usage: on('usage_statistics'), updates: on('update_check') },
-		/** Whether an admin has seen the notice; true when it can't be told: no nagging. */
-		noticeSeen: settings.ok ? on('statistics_notice_seen') : true
+		sends: {
+			usage: on('usage_statistics'),
+			updates: on('update_check'),
+			errors: on('error_reports')
+		},
+		/**
+		 * Whether an admin has seen each part of the notice; true when it can't be told: no
+		 * nagging.
+		 */
+		seen: {
+			statistics: settings.ok ? on('statistics_notice_seen') : true,
+			errors: settings.ok ? on('error_reports_notice_seen') : true
+		}
 	};
 }

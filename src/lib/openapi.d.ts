@@ -62,6 +62,27 @@ export interface paths {
         patch: operations["update_account"];
         trace?: never;
     };
+    "/api/v1/admin/error-reports/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sends one error report, "Theca error report test", at once (not after the first 24
+         *     hours): how an admin, or the developer after a release, sees that the reports arrive.
+         *     Refused while the reports are off, or with nowhere to send them.
+         */
+        post: operations["admin_error_reports_test"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/identity-providers": {
         parameters: {
             query?: never;
@@ -921,6 +942,29 @@ export interface paths {
          *     the declared bytes (their SHA-256 is signed). Checks the organization's quota.
          */
         post: operations["upload_urls"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/error-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The web app's error reports: what its SDK posts to its own server (Sentry's envelope, the
+         *     SDK's `tunnel`), so that a browser never talks to anyone else, and the instance's switch,
+         *     24 hours, redaction and id apply to it. Public (the login page can fail too), limited by
+         *     address. The answer is 204 whatever became of it: off, nowhere to send, an envelope that is
+         *     none, a tracker that is down. The browser learns nothing from it, and waits for nothing.
+         */
+        post: operations["error_reports"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2424,6 +2468,12 @@ export interface components {
         };
         /** @description `GET /instance`: public, for a login page. */
         Instance: {
+            /**
+             * @description The instance sends its errors, and the web app's through it (`error_reports`, unless
+             *     `ERROR_REPORTS=off`): the web app loads its error reporting only then. Missing (an
+             *     older server): off.
+             */
+            error_reports?: boolean;
             /** @description Its name (the setting `instance_name`). */
             name: string;
             /**
@@ -3044,6 +3094,11 @@ export interface components {
             admin_email: string;
             /** @description The instance admin's password (at least 8 characters). */
             admin_password: string;
+            /**
+             * @description Send the project the instance's errors and its web app's (`error_reports`). Missing
+             *     (an older web app): on, and the admins are told about it.
+             */
+            error_reports?: boolean | null;
             /** @description The first organization, owned by the admin. */
             organization: string;
             /**
@@ -3487,6 +3542,33 @@ export interface operations {
                 };
             };
             /** @description `last_admin` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    admin_error_reports_test: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description queued: it leaves within seconds */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `error_reports_off`, `error_reports_nowhere` */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -5127,6 +5209,44 @@ export interface operations {
             };
             /** @description `declaration_mismatch`, `quota_exceeded` */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    error_reports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/x-sentry-envelope": string;
+            };
+        };
+        responses: {
+            /** @description taken, or ignored: the answer doesn't say */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description more than 200 KB */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `rate_limited` */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -127,7 +127,7 @@ test('setting up a fresh instance', async ({ page }) => {
 		page.getByRole('status').filter({ hasText: new RegExp(`^${en.connection_ok.split('{')[0]}`) })
 	).toBeVisible();
 	// Both statistics switches are on until the admin says otherwise, with what they send
-	// said and a link to it; this admin turns the usage statistics off.
+	// said and a link to it; this admin leaves them as they are.
 	await expect(page.getByLabel(en.setup_usage_statistics)).toBeChecked();
 	await expect(page.getByLabel(en.setup_update_check)).toBeChecked();
 	await expect(page.getByText(en.setup_usage_statistics_hint)).toBeVisible();
@@ -135,15 +135,22 @@ test('setting up a fresh instance', async ({ page }) => {
 		'href',
 		'https://theca.rs/privacy'
 	);
-	await page.getByLabel(en.setup_usage_statistics).uncheck();
+	// The error reports are on too, with what they send said; this admin turns them off, and
+	// only them: a switch wired to another one's setting would show in what the instance has.
+	await expect(page.getByLabel(en.setup_error_reports)).toBeChecked();
+	await expect(page.getByText(en.setup_error_reports_hint)).toBeVisible();
+	await page.getByLabel(en.setup_error_reports).uncheck();
 	await page.getByRole('button', { name: en.setup_submit }).click();
 	await expect(page).toHaveURL(new RegExp(`^${fresh}/[0-9a-f-]{36}$`));
 	await expect(page.getByRole('button', { name: en.account_menu })).toHaveText(email);
 
 	// What the admin chose is what the instance has, and a choice made is a notice seen.
 	await page.goto(`${fresh}/admin/settings`);
-	await expect(page.getByText(`${en.setting_name_usage_statistics}: ${en.off}`)).toBeVisible();
+	await expect(page.getByText(`${en.setting_name_usage_statistics}: ${en.on}`)).toBeVisible();
 	await expect(page.getByText(`${en.setting_name_update_check}: ${en.on}`)).toBeVisible();
-	// (This instance sends its update checks, so the notice would say so: it doesn't, seen.)
-	await expect(page.getByText(en.statistics_notice_updates.split('{')[0])).toHaveCount(0);
+	await expect(page.getByText(`${en.setting_name_error_reports}: ${en.off}`)).toBeVisible();
+	// (This instance sends its statistics, so the notice would say so: it doesn't, seen.
+	// Its error reports are off: nothing to say of them either.)
+	await expect(page.getByText(en.statistics_notice_both.split('{')[0])).toHaveCount(0);
+	await expect(page.getByText(en.error_reports_notice)).toHaveCount(0);
 });
