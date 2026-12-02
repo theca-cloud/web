@@ -26,16 +26,20 @@ const browser = {
 		: undefined
 };
 
-// The tests that change what every admin page shows (the statistics notice, the new
-// CE's line) run alone, after the others: a page of another file would meet them.
+// The tests that change what every admin page shows (the statistics notice, the error reports, the new
+// CE's line) run alone, after the others: a page of another file would meet them. Each file
+// is a project of its own, one after the other: two of them in parallel would turn the same
+// instance setting under each other.
 const sharedState = /statistics\.test\.ts$/;
+const reporting = /reporting\.test\.ts$/;
 
 export default defineConfig({
 	testDir: 'tests/e2e',
 	use: { baseURL: app ?? local },
 	projects: [
-		{ name: 'chromium', use: browser, testIgnore: sharedState },
-		{ name: 'shared-state', use: browser, testMatch: sharedState, dependencies: ['chromium'] }
+		{ name: 'chromium', use: browser, testIgnore: [sharedState, reporting] },
+		{ name: 'shared-state', use: browser, testMatch: sharedState, dependencies: ['chromium'] },
+		{ name: 'reporting', use: browser, testMatch: reporting, dependencies: ['shared-state'] }
 	],
 	webServer: app ? undefined : { command: 'npm run dev', url: local, reuseExistingServer: true }
 });

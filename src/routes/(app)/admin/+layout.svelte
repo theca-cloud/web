@@ -28,8 +28,21 @@
 
 	/** Where the instance sends its statistics: the project's, unless the operator set another. */
 	const target = $derived(data.update?.target ?? 'theca.rs');
-	/** What the notice says: only what the instance sends, none when it sends nothing. */
-	const notice = $derived(noticeText(data.sends, target));
+	/**
+	 * What the notice says: what the instance sends and no admin has seen yet, none when
+	 * there is nothing of it (an admin who closed the statistics' notice before the error
+	 * reports existed is told of those alone).
+	 */
+	const notice = $derived(
+		noticeText(
+			{
+				usage: data.sends.usage && !data.seen.statistics,
+				updates: data.sends.updates && !data.seen.statistics,
+				errors: data.sends.errors && !data.seen.errors
+			},
+			target
+		)
+	);
 	/** The newest CE, when it is newer than this instance and the update check is on. */
 	const newer = $derived(
 		data.sends.updates && data.update?.latest && isNewer(data.update.latest, data.update.current)
@@ -40,7 +53,9 @@
 	/** Close: the notice is seen for every admin (an instance setting), and stays closed. */
 	async function close() {
 		const result = await call(
-			api.PATCH('/api/v1/admin/settings', { body: { statistics_notice_seen: 'true' } })
+			api.PATCH('/api/v1/admin/settings', {
+				body: { statistics_notice_seen: 'true', error_reports_notice_seen: 'true' }
+			})
 		);
 		if (result.ok) {
 			await invalidate('app:admin-notice');
@@ -52,7 +67,7 @@
 
 <div class="grid gap-6 p-6">
 	<h1 class="text-lg font-medium">{m.admin()}</h1>
-	{#if notice && !data.noticeSeen}
+	{#if notice}
 		<Alert.Root>
 			<Alert.Description class="flex flex-wrap items-center gap-x-4 gap-y-2">
 				<span>{notice}</span>

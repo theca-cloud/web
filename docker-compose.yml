@@ -47,6 +47,10 @@ services:
       # listens on: never stats.theca.rs.
       USAGE_STATISTICS: "off"
       STATS_URL: http://127.0.0.1:9
+      # The same for the error reports (their setting stays on, and is tested): a release
+      # build carries the project's DSNs, these point at a port nothing listens on.
+      ERROR_REPORTS_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/1
+      ERROR_REPORTS_WEB_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/2
     volumes:
       - ./data/secrets:/run/secrets
       - ./data/files:/files
@@ -92,6 +96,10 @@ services:
       # Its statistics are left on (the wizard's tests choose them): its checks go to a
       # port nothing listens on, never to stats.theca.rs.
       STATS_URL: http://127.0.0.1:9
+      # The same for the error reports (their setting stays on, and is tested): a release
+      # build carries the project's DSNs, these point at a port nothing listens on.
+      ERROR_REPORTS_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/1
+      ERROR_REPORTS_WEB_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/2
       # The app's build (npm run build), as CI serves it: read per request.
       # The repository is mounted, not build/: a build replaces that folder,
       # which a mount of it would keep pointing to.

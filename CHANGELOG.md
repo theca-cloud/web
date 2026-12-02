@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.7.0] - 2026-12-02
+
+### Features
+
+- **errors**: The web app reports its errors through its instance, and the admin sees the error reports' switch (theca/web#19, #20, #21, #22)
+
+### Fixes
+
+- **deps**: Cross-spawn 7.1.2 for GHSA-ghv9-86vm-4v8m
+
 ## [1.6.0] - 2026-11-27
 
 ### Features

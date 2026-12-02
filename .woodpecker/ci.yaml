@@ -85,7 +85,7 @@ steps:
   # the background for the rest of the pipeline, serving the app's build as in
   # production (build/ is read per request: it can come after the start).
   - name: theca
-    image: git.pband.ch/theca/core:1.7.0
+    image: git.pband.ch/theca/core:1.8.0
     pull: true
     detach: true
     depends_on: [server-files]
@@ -101,6 +101,10 @@ steps:
       # never stats.theca.rs.
       USAGE_STATISTICS: "off"
       STATS_URL: http://127.0.0.1:9
+      # The same for the error reports (their setting stays on, and is tested): a release
+      # build carries the project's DSNs, these point at a port nothing listens on.
+      ERROR_REPORTS_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/1
+      ERROR_REPORTS_WEB_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/2
 
   # A second server, never set up, for the setup wizard's tests: its database,
   # then the server (open setup: the tests can't read its logs).
@@ -114,7 +118,7 @@ steps:
       - createdb -h postgres -U theca theca_fresh
 
   - name: theca-fresh
-    image: git.pband.ch/theca/core:1.7.0
+    image: git.pband.ch/theca/core:1.8.0
     pull: true
     detach: true
     depends_on: [server-files, fresh-db]
@@ -129,6 +133,10 @@ steps:
       # Its statistics are left on (the wizard's tests choose them), its checks go to a
       # port nothing listens on.
       STATS_URL: http://127.0.0.1:9
+      # The same for the error reports (their setting stays on, and is tested): a release
+      # build carries the project's DSNs, these point at a port nothing listens on.
+      ERROR_REPORTS_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/1
+      ERROR_REPORTS_WEB_DSN: http://0123456789abcdef0123456789abcdef@127.0.0.1:9/2
 
   # Playwright's image, with its browsers: its tag is the @playwright/test
   # version in package.json.
